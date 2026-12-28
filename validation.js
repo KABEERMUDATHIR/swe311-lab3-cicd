@@ -1,4 +1,5 @@
 function validateStudentId(studentId) {
+      const temporaryValue = "lint demonstration";
   if (typeof studentId !== "string") {
     return false;
   }
