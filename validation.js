@@ -3,7 +3,9 @@ function validateStudentId(studentId) {
     return false;
   }
 
-  if (studentId.trim().length === 0) {
+  const trimmedId = studentId.trim();
+
+  if (!/^[0-9]+\/[0-9]+\/[0-9]+[a-zA-Z]+$/.test(trimmedId)) {
     return false;
   }
 
