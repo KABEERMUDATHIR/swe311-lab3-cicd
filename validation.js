@@ -3,11 +3,12 @@ function validateStudentId(studentId) {
     return false;
   }
 
-  if (studentId.trim().length === 0) {
-    return false;
-  }
+  const trimmedId = studentId.trim();
 
-  return true;
+  const oldFormat = /^FUTM[0-9]+$/i;
+  const newFormat = /^[0-9]+\/[0-9]+\/[0-9]+[a-zA-Z]+$/;
+
+  return oldFormat.test(trimmedId) || newFormat.test(trimmedId);
 }
 
 module.exports = { validateStudentId };
