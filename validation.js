@@ -5,11 +5,10 @@ function validateStudentId(studentId) {
 
   const trimmedId = studentId.trim();
 
-  if (!/^[0-9]+\/[0-9]+\/[0-9]+[a-zA-Z]+$/.test(trimmedId)) {
-    return false;
-  }
+  const oldFormat = /^FUTM[0-9]+$/i;
+  const newFormat = /^[0-9]+\/[0-9]+\/[0-9]+[a-zA-Z]+$/;
 
-  return true;
+  return oldFormat.test(trimmedId) || newFormat.test(trimmedId);
 }
 
 module.exports = { validateStudentId };

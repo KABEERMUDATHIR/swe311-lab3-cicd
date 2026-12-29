@@ -2,7 +2,11 @@ const test = require("node:test");
 const assert = require("node:assert");
 const { validateStudentId } = require("../validation");
 
-test("accepts a valid student ID", () => {
+test("accepts the existing FUTM student ID format", () => {
+  assert.strictEqual(validateStudentId("FUTM12345"), true);
+});
+
+test("accepts the new FUTMINNA matric number format", () => {
   assert.strictEqual(validateStudentId("2025/2/102439SW"), true);
 });
 
